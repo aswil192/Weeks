@@ -11,6 +11,7 @@ An operating system is the core software that coordinates everything happening o
 
 We need an operating system because it provides the all-important coordination and structure that make modern computing possible. Without an OS, each application would need direct control over the CPU, memory, files, devices, and security. This would quickly cause conflicts, so the OS handles this by acting as the central organiser.
 
+
 Inside a modern computer, different parts of the system operate at various permission levels. Some components can communicate directly with the hardware, while regular applications run in a safer, restricted environment. This separation is intentional and helps prevent conflicts and security issues.
 
 ![img](IMG/Software%20and%20hardware.png)
@@ -44,12 +45,12 @@ Access control is the OS's way of deciding *who* can access *which resources* an
 
 User management is how the OS identifies, authenticates, and accounts for users and services. Without reliable identity, access control has nothing to enforce.
 
-	1. Identification and authentication:
+1. Identification and authentication:
 	- Accounts and credentials: The OS stores user accounts and verifies credentials (for example, passwords hashed with salted, slow algorithms like bcrypt/Argon2, or credentials verified via PAM on Linux and Windows Hello/LSA on Windows).
 	- Multi-factor authentication: Modern OSes integrate MFA (e.g., Windows Hello, biometrics/PIN, and smart cards).
 	- Service and system accounts: The OS provides dedicated low-privilege accounts for daemons/services, so a compromised service does not run with the privileges of a full user.
 	
-	2. Authorization and separation:
+2. Authorization and separation:
 	- Groups and roles: Users are organized into groups to manage permissions at scale.
 	- Separation of duties: The OS distinguishes standard users from administrators, enforcing elevation (UAC on Windows and sudo/Polkit on Linux) so privileged actions require explicit, auditable consent.
 	- Session management: Login sessions, timeouts, lock screens, and logout policies limit the exposure of active sessions.

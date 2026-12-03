@@ -90,7 +90,6 @@ find . -name "*.tmp" -delete                   # delete temp files
 find . -type f -exec grep -l "TODO" {} \;      # files containing "TODO"
 ```
 
-
 #### Content search
 
 | Option         | Meaning                           |

@@ -6,7 +6,7 @@
 
 ---
 
-## 2. Analyze  recent Cyber Incidents
+## 2. Analyze recent Cyber Incidents
 
 #### i. [PHP2Shell (20 Oct 2026)](https://en.wikipedia.org/wiki/PHP2Shell)
 

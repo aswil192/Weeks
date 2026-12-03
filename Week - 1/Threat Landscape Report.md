@@ -118,7 +118,6 @@ Here's what to do:
 Remember: **reporting a mistake quickly can turn a potential disaster into a minor inconvenience.** Speed matters far more than embarrassment.
 
 ---
-
 ## Conclusion
 
 You don't need to be a technology expert to be safe online — you just need to be **aware and consistent**.

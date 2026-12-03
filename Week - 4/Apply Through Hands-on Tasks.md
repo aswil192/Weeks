@@ -4,7 +4,7 @@
 ```bash
 sudo useradd -m -s /bin/bash mike # -m adds the /home/mike, -s sets the default shell
 sudo usermod -aG sudo mike # Using -aG together safely adds sudo while keeping all existing group memberships intact
-sudo chage -M 90 mike # Sets the maximum number of days a password remains valid before the user is forced to change it
+sudo change -M 90 mike # Sets the maximum number of days a password remains valid before the user is forced to change it
 sudo systemctl enable ssh
 sudo apt install nmap / sudo pacman -S nmap
 
@@ -29,7 +29,7 @@ output:
 ---
 ## 3. Build Shell Scripts
 
-i. **Print `date`,`time`,`directory`**
+i. **Print `date`,`time`,`directory` and `current user`**
 ```Bash
 #!/bin/bash
 echo "Today is: $(date)"
@@ -38,9 +38,9 @@ echo "Current folder: $(pwd)"
 ```
 output:
 ```Bash
-Today is: Wed Nov 25 02:18:17 PM IST 2026
+Today is: Thu Dec  3 02:47:47 PM IST 2026
 Current user: aswil
-Current folder: /home/aswil/Trash
+Current folder: /home/aswil
 ```
 
 ii. **Check if a file exists**

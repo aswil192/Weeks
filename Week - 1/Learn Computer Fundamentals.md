@@ -65,7 +65,6 @@ Hardware and software are interdependent; neither is useful alone:
 The operating system acts as the bridge, managing hardware resources and providing services to applications. When you click a button, the software (Application -> OS -> Driver) translates that action into signals the hardware executes.
 
 ---
-
 ## 3. Explain binary data and how computers store information
 
 #### i. Binary Data
