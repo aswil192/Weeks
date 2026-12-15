@@ -1,8 +1,17 @@
+**What this file is (in simple words):** Three ready-to-use report templates used in real security work. Security teams use standard templates so important facts—like what broke, how serious it is, and how to fix it—are never forgotten.
 
-This document contains three standard Markdown templates for common security reporting needs:
-1. **Vulnerability Assessment / Penetration Test Report**
-2. **Security Incident Response & Post-Mortem Report**
-3. **Cloud & Infrastructure Compliance Audit Report**
+1. **Vulnerability Assessment / Penetration Test Report** — Shares security bugs found during testing and how to fix them.
+2. **Security Incident Response & Post-Mortem Report** — Explains what happened during a real attack or breach, how it was stopped, and how to prevent it next time.
+3. **Cloud & Infrastructure Compliance Audit Report** — Checks whether servers and cloud accounts follow required security rules (pass/fail checklist).
+
+### Quick Key Terms Used Below
+- **CVSS:** A 0–10 score showing how dangerous a security bug is (9–10 = Critical).
+- **IDOR:** A bug where changing an ID in a URL lets you see another user's private data.
+- **XSS:** A bug where an attacker injects malicious script into a web page.
+- **IoCs (Indicators of Compromise):** Clues left behind by an attacker (bad IP addresses, leaked keys, malicious file hashes).
+- **5 Whys:** Asking "why?" five times to find the real root problem instead of just blaming a surface mistake.
+- **CAPA (Corrective & Preventive Action):** Concrete follow-up tasks with an owner and deadline so the same issue doesn't happen again.
+- **Least Privilege:** Giving each account only the minimum permissions it truly needs.
 
 ---
 
@@ -18,10 +27,10 @@ This document contains three standard Markdown templates for common security rep
 ---
 
 ## 1.1 Executive Summary
-Provide a high-level summary for leadership and non-technical stakeholders.
-* **Objective:** `[e.g., Evaluate the security posture of the customer portal prior to public release.]`
-* **Key Takeaways:** `[Summarize the total number of vulnerabilities discovered, the most critical business risks, and overall defensive strengths.]`
-* **Immediate Recommendations:** `[List top 2–3 urgent remediation actions.]`
+A plain-language overview for managers and non-technical leaders.
+* **Objective:** `[e.g., Check if the customer portal is secure before launching to the public.]`
+* **Key Takeaways:** `[Total bugs found, biggest business risks, and what security controls worked well.]`
+* **Immediate Recommendations:** `[Top 2–3 urgent fixes to do first.]`
 
 ---
 
@@ -60,15 +69,15 @@ Testing was conducted using manual exploitation techniques and automated scannin
 ### `[VULN-001]` Broken Object Level Authorization (IDOR)
 * **Severity:** Critical (`CVSS: 9.1`)
 * **Affected Component:** `GET /api/v2/users/{user_id}/invoices`
-* **Description:** The API endpoint does not verify whether the authenticated user owns the requested `user_id` parameter before returning billing records.
+* **Description:** The API checks that you are logged in, but does not check whether the requested `user_id` actually belongs to you before returning billing records.
 * **Steps to Reproduce:**
-  1. Authenticate as a standard user (`User A`, ID `1004`).
-  2. Intercept the request to `GET /api/v2/users/1004/invoices`.
-  3. Modify the path parameter to `1005` (`User B`) and forward the request.
-  4. Observe `HTTP 200 OK` containing `User B`'s sensitive invoice details.
-* **Business Impact:** Any authenticated user can enumerate and download financial records and PII belonging to all other customers.
-* **Remediation:** Enforce server-side object-level authorization checks tying the requested resource owner ID directly to the active session token's user identity.
-* **Verification Criteria:** Requesting another user's ID must consistently return `HTTP 403 Forbidden`.
+  1. Log in as a normal user (`User A`, ID `1004`).
+  2. Capture the request to `GET /api/v2/users/1004/invoices`.
+  3. Change the ID to `1005` (`User B`) and send the request again.
+  4. The server replies `HTTP 200 OK` with `User B`'s private invoice details.
+* **Business Impact:** Any logged-in user can look up and download private financial data belonging to other customers.
+* **Remediation (How to Fix):** Check on the server side that the requested `user_id` matches the currently logged-in user before returning data.
+* **Verification Criteria:** Asking for someone else's ID must always return `HTTP 403 Forbidden`.
 
 ---
 

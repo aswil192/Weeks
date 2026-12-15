@@ -1,4 +1,14 @@
+This guide puts the core automation concepts into practice with ready-to-run Python scripts and templates.
+
+---
 ## 1. Build log analysis script
+
+**Core idea:** Automatically read a log file line by line, pull out key fields (IP addresses, web paths, HTTP status codes, and error levels), count the most frequent ones, and print a clean summary or JSON report.
+
+- **How it works:**
+  1. **Parse:** Uses regular expressions (`re`) to match web server logs or general app error logs (`ERROR`, `WARN`, `CRIT`).
+  2. **Count:** Uses Python's `Counter` to tally status codes, top client IPs, and most-visited URLs.
+  3. **Report:** Calculates the error rate percentage, saves a few sample error lines, and outputs either a human-readable summary or a `.json` file.
 
 ```python
 #!/usr/bin/env python3
@@ -197,7 +207,12 @@ python log_analyzer.py app.log --json --output report.json
 ---
 ## 2. Create a Monitoring Tool 
 
-A monitoring script that tracks **CPU**, **memory**, **disk usage**, and **HTTP endpoint health**, prints live metrics, and logs alerts when values cross set thresholds.
+**Core idea:** Watch a machine's hardware and live web endpoints in a loop, warn you when limits are crossed, and save history to a CSV file.
+
+- **How it works:**
+  1. **System check:** Uses `psutil` to measure CPU, RAM, and disk usage percentages.
+  2. **Service check:** Uses `requests` to test if listed URLs respond with healthy HTTP status codes and measures response speed (latency in ms).
+  3. **Alert & log:** Compares readings against `THRESHOLDS` (like 85% CPU), prints `[ALERT]` warnings if crossed, and appends every check to `monitor_log.csv`.
 
 ```zsh
 pip install psutil requests
@@ -320,7 +335,11 @@ if __name__ == "__main__":
 ```
 
 ---
-## 4. [[Security Report Templates]]
+## 3. [Incident Support Tool](extra/Incident%20Support.md)
+
+A zero-dependency Python CLI (`incident_support.py`) for tracking security/outage incidents, logging timelines, assigning responder roles, running quick health checks, and generating Markdown post-mortem reports using a local SQLite database.
 
 ---
-## 5. 
+## 4. [Security Report Templates](extra/Security%20Report%20Templates.md)
+
+Ready-to-use Markdown templates (with plain-English explanations) for Pen Test Reports, Incident Response & Post-Mortems, and Cloud Compliance Audits.

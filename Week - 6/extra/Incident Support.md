@@ -1,3 +1,16 @@
+# Incident Support & Triage CLI (`incident_support.py`)
+
+**What this is (in simple words):** A lightweight command-line tool that helps a team stay organized during an outage or security incident—without needing any external libraries or paid software. Everything is saved locally in a simple SQLite database file.
+
+## Core Concepts Covered
+- **Severity levels (`SEV1`–`SEV4`):** Ranks how urgent a problem is (`SEV1` = critical outage, `SEV4` = minor issue).
+- **Incident lifecycle (`investigating` → `identified` → `monitoring` → `resolved`):** Tracks where the team is in fixing the problem.
+- **Clear roles:** Assigns a **Commander** (leads response), **Comms** (updates users/team), **Tech Lead** (guides technical fix), and **Responder**.
+- **Single timeline:** Every note, status update, and diagnostic check is saved with a UTC timestamp so nobody forgets what happened and when.
+- **Automated diagnostics & postmortem:** Can quickly test disk space, web URLs, and TCP ports, attach results to the incident, and export a clean Markdown post-mortem report afterward.
+
+---
+## Full Python Script
 
 ```python
 #!/usr/bin/env python3
@@ -653,18 +666,15 @@ if __name__ == "__main__":
     raise SystemExit(main())
 ```
 
-This is a zero-dependency Python CLI for tracking production incidents, logging timelines, running quick host/endpoint diagnostics, and generating Markdown postmortems. All incident data is stored locally in a SQLite database (defaulting to `~/.incident_support/incidents.db`, overridable via `--db <path>` or `INCIDENT_DB_PATH`).
+This is a zero-dependency Python CLI for tracking production incidents, logging timelines, running quick host/endpoint diagnostics, and generating Markdown post-mortems. All incident data is stored locally in a SQLite database (defaulting to `~/.incident_support/incidents.db`, or custom via `--db <path>` or `INCIDENT_DB_PATH`).
 
 ---
-## Core Capabilities
+## Quick Command Summary
 
-- **Incident Lifecycle (`create`, `update`, `list`, `show`)**: Opens incidents with auto-generated IDs (`INC-YYYYMMDD-001`), severity levels (`SEV1`–`SEV4`), and statuses (`investigating`, `identified`, `monitoring`, `resolved`), while tracking elapsed duration and full chronological timelines.
-
-- **Timeline & Role Tracking (`note`, `assign`)**: Appends timestamped responder notes and assigns or updates roles (`commander`, `comms`, `tech_lead`, `responder`).
-
-- **Triage & Diagnostics (`checklist`, `diagnostics`)**: Prints severity-specific response checklists and checks local disk usage, load average (when supported by the OS), HTTP(S) endpoints, and TCP ports—with an option to attach results directly to an incident timeline.
-
-- **Postmortem Export (`postmortem`)**: Renders a structured Markdown report containing the incident summary, roles, chronological timeline, and placeholders for root cause and action items.
+- **Open & track (`create`, `update`, `list`, `show`):** Creates an incident with an auto ID (`INC-YYYYMMDD-001`), severity (`SEV1`–`SEV4`), and status, while tracking how long it has been open.
+- **Keep notes & roles (`note`, `assign`):** Adds timestamped updates and records who is doing which job (`commander`, `comms`, `tech_lead`, `responder`).
+- **Check health (`checklist`, `diagnostics`):** Prints step-by-step checklists by severity and tests local disk space, HTTP URLs, and TCP ports—and can save the check straight into the incident timeline.
+- **Write report (`postmortem`):** Exports a clean Markdown report with the full timeline, roles, and placeholders for root cause and follow-up fixes.
 ---
 ## Usage Example
 
